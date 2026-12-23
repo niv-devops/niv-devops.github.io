@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Niv Zilberman - DevOps Engineer</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="./assets/css/fontawesome-all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Basic favicon -->
     <link rel="icon" type="image/x-icon" href="/assets/favicon_io/favicon.ico">
@@ -27,21 +27,21 @@
         }
 
         :root {
-            --primary-color: #00d4ff;
-            --secondary-color: #ff6b6b;
-            --accent-color: #4ecdc4;
-            --bg-primary: #0a0a0f;
-            --bg-secondary: #1a1a2e;
-            --bg-tertiary: #16213e;
+            --primary-color: #35d8ff;
+            --secondary-color: #9b87ff;
+            --accent-color: #66f0d1;
+            --bg-primary: #070914;
+            --bg-secondary: #10142a;
+            --bg-tertiary: #171b38;
             --text-primary: #ffffff;
-            --text-secondary: #b0b0b0;
-            --text-muted: #666666;
-            --border-color: rgba(255, 255, 255, 0.1);
-            --glass-bg: rgba(255, 255, 255, 0.05);
-            --glass-border: rgba(255, 255, 255, 0.1);
-            --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-            --gradient-primary: linear-gradient(135deg, #00d4ff 0%, #4ecdc4 100%);
-            --gradient-secondary: linear-gradient(135deg, #ff6b6b 0%, #ffa500 100%);
+            --text-secondary: #b8c1d9;
+            --text-muted: #7d88a6;
+            --border-color: rgba(174, 201, 255, 0.14);
+            --glass-bg: rgba(12, 19, 43, 0.58);
+            --glass-border: rgba(174, 201, 255, 0.16);
+            --glass-shadow: 0 20px 60px rgba(0, 0, 0, 0.38);
+            --gradient-primary: linear-gradient(135deg, #35d8ff 0%, #7c66ff 58%, #b67cff 100%);
+            --gradient-secondary: linear-gradient(135deg, #66f0d1 0%, #35d8ff 100%);
             --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
         }
 
@@ -1144,6 +1144,247 @@
 
         .floating {
             animation: float 3s ease-in-out infinite;
+        }
+
+        /* Modern glass treatment */
+        body {
+            background:
+                radial-gradient(circle at 12% 8%, rgba(53, 216, 255, 0.12), transparent 24rem),
+                radial-gradient(circle at 88% 18%, rgba(155, 135, 255, 0.16), transparent 28rem),
+                radial-gradient(circle at 70% 78%, rgba(53, 216, 255, 0.07), transparent 30rem),
+                linear-gradient(145deg, #050713 0%, #0b1022 48%, #100b29 100%);
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.16;
+            background-image:
+                linear-gradient(rgba(140, 184, 255, 0.12) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(140, 184, 255, 0.12) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: linear-gradient(to bottom, black, transparent 78%);
+        }
+
+        .navbar {
+            background: rgba(7, 9, 20, 0.72);
+            border-bottom-color: rgba(174, 201, 255, 0.12);
+        }
+
+        .nav-container {
+            height: 76px;
+        }
+
+        .nav-logo .logo-text {
+            letter-spacing: -0.03em;
+        }
+
+        .nav-container > div img {
+            height: 54px !important;
+            width: auto;
+        }
+
+        .nav-link {
+            color: #cad3ea;
+        }
+
+        .nav-link:hover,
+        .nav-link:focus-visible {
+            background: rgba(53, 216, 255, 0.08);
+            box-shadow: inset 0 0 0 1px rgba(53, 216, 255, 0.12);
+        }
+
+        .hero {
+            padding-top: 120px;
+        }
+
+        .hero::before {
+            background:
+                radial-gradient(circle at 20% 45%, rgba(53, 216, 255, 0.13), transparent 22rem),
+                radial-gradient(circle at 82% 38%, rgba(155, 135, 255, 0.14), transparent 24rem);
+        }
+
+        .hero-title {
+            max-width: 720px;
+            letter-spacing: -0.055em;
+        }
+
+        .hero-description {
+            color: #adb8d4;
+        }
+
+        .terminal,
+        .skill-category,
+        .project-card,
+        .resume-sidebar,
+        .resume-section,
+        .stat,
+        .contact-info,
+        .contact-form {
+            background:
+                linear-gradient(145deg, rgba(20, 31, 66, 0.72), rgba(10, 14, 32, 0.46));
+            border-color: rgba(174, 201, 255, 0.18);
+            box-shadow:
+                0 24px 70px rgba(0, 0, 0, 0.32),
+                inset 0 1px 0 rgba(255, 255, 255, 0.055);
+            backdrop-filter: blur(28px) saturate(140%);
+            -webkit-backdrop-filter: blur(28px) saturate(140%);
+        }
+
+        .terminal {
+            border-radius: 20px;
+        }
+
+        .terminal-header {
+            background: rgba(255, 255, 255, 0.035);
+        }
+
+        .btn-primary {
+            color: #07101d;
+            box-shadow: 0 12px 32px rgba(53, 216, 255, 0.24);
+        }
+
+        .btn-secondary,
+        .social-links a,
+        .contact-social a,
+        .project-links a,
+        .skill-item,
+        .skill-tag,
+        .cert-item {
+            background: rgba(255, 255, 255, 0.055);
+            border-color: rgba(174, 201, 255, 0.16);
+        }
+
+        section {
+            padding: 112px 0;
+        }
+
+        .about,
+        .projects,
+        .resume,
+        .contact {
+            background: transparent;
+        }
+
+        .section-title {
+            letter-spacing: -0.04em;
+        }
+
+        .section-title::after {
+            width: 72px;
+            background: var(--gradient-primary);
+            box-shadow: 0 0 22px rgba(53, 216, 255, 0.38);
+        }
+
+        .image-container {
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .image-overlay {
+            background:
+                linear-gradient(135deg, rgba(53, 216, 255, 0.18), rgba(155, 135, 255, 0.16));
+            mix-blend-mode: screen;
+        }
+
+        .skill-category,
+        .stat,
+        .resume-section,
+        .resume-sidebar,
+        .project-card,
+        .contact-info,
+        .contact-form {
+            position: relative;
+        }
+
+        .skill-category::before,
+        .resume-section::before,
+        .resume-sidebar::before,
+        .project-card::before,
+        .contact-info::before,
+        .contact-form::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), transparent 35%);
+        }
+
+        .skill-category:hover,
+        .project-card:hover,
+        .stat:hover {
+            border-color: rgba(53, 216, 255, 0.38);
+            box-shadow:
+                0 28px 80px rgba(0, 0, 0, 0.42),
+                0 0 38px rgba(53, 216, 255, 0.07),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .skill-item:hover {
+            background: linear-gradient(135deg, #35d8ff, #8a72ff);
+            color: #07101d;
+            border-color: transparent;
+        }
+
+        .project-card {
+            border-radius: 20px;
+        }
+
+        .project-image {
+            border-bottom: 1px solid rgba(174, 201, 255, 0.12);
+        }
+
+        .project-overlay {
+            background: rgba(5, 7, 20, 0.62);
+            backdrop-filter: blur(12px);
+        }
+
+        .project-tech {
+            gap: 6px;
+        }
+
+        .project-tech img {
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+        }
+
+        .experience-date,
+        .education-date {
+            background: rgba(53, 216, 255, 0.07);
+            color: #b8c1d9;
+            border-color: rgba(53, 216, 255, 0.14);
+        }
+
+        .experience-item,
+        .education-item {
+            border-bottom-color: rgba(174, 201, 255, 0.12);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            background: rgba(255, 255, 255, 0.045);
+            border-color: rgba(174, 201, 255, 0.14);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: rgba(53, 216, 255, 0.62);
+            background: rgba(53, 216, 255, 0.055);
+            box-shadow: 0 0 28px rgba(53, 216, 255, 0.12);
+        }
+
+        .footer {
+            background: rgba(7, 9, 20, 0.64);
+            border-top-color: rgba(174, 201, 255, 0.12);
+        }
+
+        ::selection {
+            background: rgba(53, 216, 255, 0.28);
+            color: white;
         }
     </style>
 </head>
