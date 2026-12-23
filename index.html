@@ -1053,6 +1053,10 @@
                 grid-template-columns: 1fr;
                 text-align: center;
             }
+
+            .hero-visual {
+                margin-top: 1.5rem;
+            }
             
             .hero-title {
                 font-size: 2.5rem;
@@ -1148,11 +1152,14 @@
 
         /* Modern glass treatment */
         body {
+            isolation: isolate;
             background:
                 radial-gradient(circle at 12% 8%, rgba(53, 216, 255, 0.12), transparent 24rem),
                 radial-gradient(circle at 88% 18%, rgba(155, 135, 255, 0.16), transparent 28rem),
                 radial-gradient(circle at 70% 78%, rgba(53, 216, 255, 0.07), transparent 30rem),
                 linear-gradient(145deg, #050713 0%, #0b1022 48%, #100b29 100%);
+            background-size: 150% 150%;
+            animation: aurora-drift 28s ease-in-out infinite alternate;
         }
 
         body::before {
@@ -1167,6 +1174,279 @@
                 linear-gradient(90deg, rgba(140, 184, 255, 0.12) 1px, transparent 1px);
             background-size: 48px 48px;
             mask-image: linear-gradient(to bottom, black, transparent 78%);
+            animation: grid-drift 48s linear infinite;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            z-index: -1;
+            width: min(56vw, 760px);
+            aspect-ratio: 1;
+            top: 22vh;
+            right: -18vw;
+            border: 1px solid rgba(53, 216, 255, 0.12);
+            border-radius: 50%;
+            box-shadow:
+                0 0 0 46px rgba(53, 216, 255, 0.025),
+                0 0 0 92px rgba(155, 135, 255, 0.025),
+                inset 0 0 90px rgba(155, 135, 255, 0.08);
+            pointer-events: none;
+            animation: orbit-drift 36s ease-in-out infinite alternate;
+        }
+
+        @keyframes aurora-drift {
+            from { background-position: 0% 0%; }
+            to { background-position: 100% 100%; }
+        }
+
+        @keyframes grid-drift {
+            to { background-position: 48px 48px; }
+        }
+
+        @keyframes orbit-drift {
+            from { transform: translate3d(0, -2%, 0) rotate(-8deg); }
+            to { transform: translate3d(-8%, 8%, 0) rotate(12deg); }
+        }
+
+        @keyframes status-pulse {
+            50% { box-shadow: 0 0 0 6px rgba(102, 240, 209, 0.08), 0 0 16px rgba(102, 240, 209, 0.7); }
+        }
+
+        .hero-kicker {
+            display: inline-flex;
+            align-items: center;
+            max-width: 100%;
+            gap: 0.65rem;
+            margin-bottom: 1.25rem;
+            padding: 0.5rem 0.8rem;
+            border: 1px solid rgba(53, 216, 255, 0.2);
+            border-radius: 999px;
+            background: rgba(53, 216, 255, 0.055);
+            color: #b8c8e8;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            flex: 0 0 8px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            box-shadow: 0 0 14px rgba(102, 240, 209, 0.7);
+            animation: status-pulse 2.2s ease-in-out infinite;
+        }
+
+        .hero-visual {
+            position: relative;
+            isolation: isolate;
+        }
+
+        .hero-visual::before,
+        .hero-visual::after {
+            content: '';
+            position: absolute;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .hero-visual::before {
+            inset: -12% -8%;
+            border: 1px solid rgba(155, 135, 255, 0.16);
+            border-radius: 48% 52% 57% 43%;
+            box-shadow:
+                0 0 0 18px rgba(155, 135, 255, 0.025),
+                0 0 70px rgba(53, 216, 255, 0.12);
+            transform: rotate(-8deg);
+            animation: orbit-drift 18s ease-in-out infinite alternate;
+        }
+
+        .hero-visual::after {
+            top: 11%;
+            right: -2%;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            box-shadow: 0 0 22px 6px rgba(53, 216, 255, 0.28);
+            animation: status-pulse 2.8s ease-in-out infinite;
+        }
+
+        .hero-visual .terminal {
+            position: relative;
+        }
+
+        .pipeline-track {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: clamp(0.35rem, 1.4vw, 1rem);
+            margin: 1rem auto 0;
+            padding: 0.8rem 1rem;
+            width: fit-content;
+            max-width: 100%;
+            border: 1px solid rgba(174, 201, 255, 0.14);
+            border-radius: 999px;
+            background: rgba(12, 19, 43, 0.56);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            color: #aebbd6;
+            font: 600 0.66rem 'JetBrains Mono', monospace;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .pipeline-step {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            white-space: nowrap;
+        }
+
+        .pipeline-step i {
+            color: var(--primary-color);
+        }
+
+        .pipeline-arrow {
+            width: clamp(10px, 2vw, 24px);
+            height: 1px;
+            background: linear-gradient(90deg, rgba(53, 216, 255, 0.7), rgba(155, 135, 255, 0.7));
+            box-shadow: 0 0 8px rgba(53, 216, 255, 0.35);
+        }
+
+        .terminal-title::after {
+            content: '● ONLINE';
+            color: var(--accent-color);
+            font-size: 0.68rem;
+            letter-spacing: 0.08em;
+            white-space: nowrap;
+        }
+
+        .terminal-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .skills-grid .skill-item {
+            min-width: 56px;
+            min-height: 56px;
+            justify-content: center;
+            padding: 0.55rem;
+        }
+
+        .skill-icon {
+            width: 34px;
+            height: 34px;
+            padding: 4px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.94);
+            object-fit: contain;
+        }
+
+        .project-tech img {
+            min-height: 22px;
+        }
+
+        .image-fallback {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 100%;
+            min-height: 28px;
+            padding: 0.3rem 0.65rem;
+            overflow-wrap: anywhere;
+            border: 1px solid rgba(53, 216, 255, 0.22);
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(53, 216, 255, 0.13), rgba(155, 135, 255, 0.16));
+            color: #d4ddf2;
+            font: 600 0.74rem 'JetBrains Mono', monospace;
+            line-height: 1.3;
+        }
+
+        .skill-item .image-fallback {
+            min-height: 34px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .project-tech .image-fallback {
+            min-height: 22px;
+            padding: 0.15rem 0.45rem;
+            font-size: 0.66rem;
+        }
+
+        .image-container > .image-fallback {
+            display: grid;
+            min-height: 280px;
+            border-radius: 0;
+        }
+
+        .project-image > .image-fallback {
+            display: grid;
+            min-height: 240px;
+            border: 0;
+            border-radius: 0;
+            font-size: 1.2rem;
+        }
+
+        .cert-item .image-fallback {
+            margin-top: 0.5rem;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-kicker {
+                font-size: 0.58rem;
+                letter-spacing: 0.06em;
+            }
+
+            .pipeline-track {
+                gap: 0.35rem;
+                padding: 0.7rem 0.75rem;
+                font-size: 0.58rem;
+            }
+
+            .pipeline-arrow {
+                width: 8px;
+            }
+
+            .terminal-body {
+                overflow-x: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-container {
+                width: 100%;
+                min-width: 0;
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .hero-container > * {
+                min-width: 0;
+            }
+
+            .social-links {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
         }
 
         .navbar {
@@ -1404,7 +1684,7 @@
                 <li><a href="#resume" class="nav-link">Resume</a></li>
             </ul>
              <div>
-                <img src="./images/niv-devops-icon.png" style="width:auto; height:100px; display:block;"/>
+                <img src="./images/niv-devops-icon.png" alt="Niv DevOps logo" style="width:auto; height:100px; display:block;"/>
             </div>
             <div class="hamburger">
                 <span></span>
@@ -1418,6 +1698,7 @@
     <section id="home" class="hero">
         <div class="hero-container">
             <div class="hero-content">
+                <p class="hero-kicker"><span class="status-dot"></span> Cloud infrastructure · automation · reliability</p>
                 <h1 class="hero-title">
                     Hi, I'm <span class="gradient-text">Niv Zilberman</span>
                 </h1>
@@ -1431,7 +1712,7 @@
                 </p>
                 <div class="hero-buttons">
                     <a href="#projects" class="btn btn-primary">
-                        <i class="fa-solid fa-code-branch"></i>View Projects</a>
+                        <i class="fas fa-code-branch"></i>View Projects</a>
                     <a href="#resume" class="btn btn-secondary">
                         <i class="fas fa-user"></i> View Resume
                     </a>
@@ -1444,16 +1725,16 @@
                         <i class="fab fa-github"></i>
                     </a>
                     <a href="https://gitlab.com/realgoofy" target="_blank" aria-label="GitLab">
-                        <i class="fa-brands fa-gitlab"></i>
+                        <i class="fab fa-gitlab"></i>
                     </a>
                     <a href="https://hub.docker.com/u/devopsgoofy" target="_blank" aria-label="Docker Hub">
                         <i class="fab fa-docker"></i>
                     </a>
                     <a href="https://artifacthub.io/packages/search?user=goofy&sort=relevance&page=1" target="_blank" aria-label="Artifact Hub">
-                        <i class="fa-solid fa-dharmachakra"></i>
+                        <i class="fas fa-dharmachakra"></i>
                     </a>
                     <a href="https://niv-devops.github.io/docs" target="_blank" aria-label="Docs">
-                        <i class="fa-solid fa-book"></i>
+                        <i class="fas fa-book"></i>
                     </a>
                 </div>
             </div>
@@ -1490,6 +1771,15 @@
                             <span class="prompt">$ </span> sudo rm -rf / <span class="cursor-blink">_</span>
                         </div>
                     </div>
+                    <div class="pipeline-track" aria-label="Continuous delivery pipeline: code, build, ship, observe">
+                        <span class="pipeline-step"><i class="fas fa-code"></i> Code</span>
+                        <span class="pipeline-arrow" aria-hidden="true"></span>
+                        <span class="pipeline-step"><i class="fas fa-cubes"></i> Build</span>
+                        <span class="pipeline-arrow" aria-hidden="true"></span>
+                        <span class="pipeline-step"><i class="fas fa-rocket"></i> Ship</span>
+                        <span class="pipeline-arrow" aria-hidden="true"></span>
+                        <span class="pipeline-step"><i class="fas fa-chart-line"></i> Observe</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1506,9 +1796,9 @@
                         My passion lies in automating complex processes, optimizing system performance, and creating robust CI/CD pipelines 
                         that also focus the cost aspect of the infrastructure (FinOps).
                     </p>
-                    <p>On my free time I do thing related to technology <i class="fa-solid fa-microchip"></i>, math <i class="fa-solid fa-calculator"></i>,
-						football <i class="fa-solid fa-football"></i> (Go Broncos! <img src="images/broncos.avif" alt="Broncos Logo" style="height: 1em; vertical-align: middle;"/>), astronomy <i class="fa-solid fa-user-astronaut"></i>,
-						books <i class="fa-solid fa-book"></i> and a fine whiskey <i class="fa-solid fa-whiskey-glass"></i> (recommendations are more than welcome 🥃).
+                    <p>On my free time I do thing related to technology <i class="fas fa-microchip"></i>, math <i class="fas fa-calculator"></i>,
+						football <i class="fas fa-football-ball"></i> (Go Broncos! <img src="images/broncos.avif" alt="Broncos Logo" style="height: 1em; vertical-align: middle;"/>), astronomy <i class="fas fa-user-astronaut"></i>,
+						books <i class="fas fa-book"></i> and a fine whiskey <i class="fas fa-glass-whiskey"></i> (recommendations are more than welcome 🥃).
                     </p>
                     <div class="stats">
                         <div class="stat">
@@ -1543,7 +1833,7 @@
                 <div class="skill-category">
                     <h3><i class="fas fa-cloud"></i> Cloud Platforms</h3>
                     <div class="skill-items">
-                        <span class="skill-item"><i class="fa-brands fa-aws fa-2xl"></i></span>
+                        <span class="skill-item"><i class="fab fa-aws fa-2xl"></i></span>
                         <span class="skill-item"><img src="images/gcp.png" alt="GCP" class="skill-icon"></span>
                         <span class="skill-item"><img src="images/azure.png" alt="Azure" class="skill-icon"></span>
                         <span class="skill-item"><img src="images/openshift.png" alt="openshift" class="skill-icon"></span>
@@ -1552,7 +1842,7 @@
                 <div class="skill-category">
                     <h3><i class="fas fa-cube"></i> Containerization</h3>
                     <div class="skill-items">
-                        <span class="skill-item"><i class="fa-brands fa-docker fa-2xl"></i></span>
+                        <span class="skill-item"><i class="fab fa-docker fa-2xl"></i></span>
                         <span class="skill-item"><img src="images/kubernetes.png" alt="Kubernetes" class="skill-icon"></span>
                         <span class="skill-item"><img src="images/helm.png" alt="Helm" class="skill-icon"></span>
                         <span class="skill-item"><img src="images/istio.png" alt="Istio" class="skill-icon"></span>
@@ -1565,10 +1855,10 @@
                 <div class="skill-category">
                     <h3><i class="fas fa-code-branch"></i> CI/CD</h3>
                     <div class="skill-items">
-                        <span class="skill-item"><i class="fa-brands fa-git-alt fa-2xl"></i></span>
-                        <span class="skill-item"><i class="fa-brands fa-github fa-2xl"></i></span>
-                        <span class="skill-item"><i class="fa-brands fa-gitlab fa-2xl"></i></span>
-                        <span class="skill-item"><i class="fa-brands fa-jenkins fa-2xl"></i></span>
+                        <span class="skill-item"><i class="fab fa-git-alt fa-2xl"></i></span>
+                        <span class="skill-item"><i class="fab fa-github fa-2xl"></i></span>
+                        <span class="skill-item"><i class="fab fa-gitlab fa-2xl"></i></span>
+                        <span class="skill-item"><i class="fab fa-jenkins fa-2xl"></i></span>
                         <span class="skill-item"><img src="images/gha.png" alt="GitHub Actions" class="skill-icon"></span>
                         <span class="skill-item"><img src="images/circleci.png" alt="CircleCI" class="skill-icon"></span>
                         <span class="skill-item"><img src="images/argocd.png" alt="ArgoCD" class="skill-icon"></span>
@@ -1589,13 +1879,13 @@
                     </div>
                 </div>
                 <div class="skill-category">
-                    <h3><i class="fa-solid fa-magnifying-glass-chart"></i> Monitoring</h3>
+                    <h3><i class="fas fa-chart-line"></i> Monitoring</h3>
                     <div class="skill-items">
                         <span class="skill-item"><img src="images/prometheus.png" alt="Prometheus" class="skill-icon"></span>
                         <span class="skill-item"><img src="images/grafana.png" alt="Grafana" class="skill-icon"></span>
                         <span class="skill-item"><img src="images/elkstack.png" alt="ELK Stack" class="skill-icon"></span>
                         <span class="skill-item"><img src="images/datadog.png" alt="DataDog" class="skill-icon"></span>
-                        <span class="skill-item"><i class="fa-brands fa-slack fa-2xl"></i></span>
+                        <span class="skill-item"><i class="fab fa-slack fa-2xl"></i></span>
                         <span class="skill-item"><img src="images/wireshark.png" alt="WireShark" class="skill-icon"></span>
                     </div>
                 </div>
@@ -1603,15 +1893,15 @@
                     <h3><i class="fas fa-terminal"></i> Languages</h3>
                     <div class="skill-items">
                         <span class="skill-item"><img src="images/bash.png" alt="Bash" class="skill-icon"></span>
-                        <span class="skill-item"><i class="fa-brands fa-python fa-2xl"></i></span>
+                        <span class="skill-item"><i class="fab fa-python fa-2xl"></i></span>
                         <span class="skill-item">YAML</span>
-                        <span class="skill-item"><i class="fa-brands fa-golang fa-2xl"></i></span>
+                        <span class="skill-item"><img src="images/go.png" alt="Go" class="skill-icon"></span>
                         <span class="skill-item">Groovy</span>
-                        <span class="skill-item"><i class="fa-brands fa-c fa-2xl"></i></span>
-                        <span class="skill-item"><i class="fa-brands fa-java fa-2xl"></i></span>
-                        <span class="skill-item"><i class="fa-brands fa-html5 fa-2xl"></i></span>
-                        <span class="skill-item"><i class="fa-brands fa-css3-alt fa-2xl"></i></span>
-                        <span class="skill-item"><i class="fa-brands fa-js fa-2xl"></i></span>
+                        <span class="skill-item"><img src="images/c.png" alt="C" class="skill-icon"></span>
+                        <span class="skill-item"><i class="fab fa-java fa-2xl"></i></span>
+                        <span class="skill-item"><i class="fab fa-html5 fa-2xl"></i></span>
+                        <span class="skill-item"><i class="fab fa-css3-alt fa-2xl"></i></span>
+                        <span class="skill-item"><i class="fab fa-js fa-2xl"></i></span>
                         <span class="skill-item"><img src="images/r.png" alt="R" class="skill-icon"></span>
                         <span class="skill-item"><img src="images/sas.png" alt="SAS" class="skill-icon"></span>
                     </div>
@@ -1745,7 +2035,7 @@
                                     <i class="fab fa-docker"></i>
                                 </a>
                                 <a href="https://artifacthub.io/packages/helm/goofy-chart/platform" target="_blank">
-                                    <i class="fa-solid fa-dharmachakra"></i>
+                                    <i class="fas fa-dharmachakra"></i>
                                 </a>
                             </div>
                         </div>
@@ -2006,7 +2296,7 @@
                         <div class="skill-group">
                             <h5>Cloud Platforms</h5>
                             <div class="skill-list">
-                                <span class="skill-tag"><i class="fa-brands fa-aws fa-2xl"></i></span>
+                                <span class="skill-tag"><i class="fab fa-aws fa-2xl"></i></span>
                                 <span class="skill-tag"><img src="images/gcp.png" alt="GCP" class="skill-icon"> GCP</span>
                                 <span class="skill-tag"><img src="images/azure.png" alt="Azure" class="skill-icon"> Azure</span>
                             </div>
@@ -2014,7 +2304,7 @@
                         <div class="skill-group">
                             <h5>Containers</h5>
                             <div class="skill-list">
-                                <span class="skill-tag"><i class="fa-brands fa-docker fa-xl"></i> Docker</span>
+                                <span class="skill-tag"><i class="fab fa-docker fa-xl"></i> Docker</span>
                                 <span class="skill-tag"><img src="images/kubernetes.png" alt="Kubernetes" class="skill-icon"> Kubernetes</span>
                                 <span class="skill-tag"><img src="images/helm.png" alt="Helm" class="skill-icon"> Helm</span>
                             </div>
@@ -2022,10 +2312,10 @@
                         <div class="skill-group">
                             <h5>CI/CD</h5>
                             <div class="skill-list">
-                                <span class="skill-tag"><i class="fa-brands fa-git-alt fa-xl"></i> Git</span>
-                                <span class="skill-tag"><i class="fa-brands fa-github fa-xl"></i> GitHub</span>
-                                <span class="skill-tag"><i class="fa-brands fa-gitlab fa-xl"></i> GitLab</span>
-                                <span class="skill-tag"><i class="fa-brands fa-jenkins fa-xl"></i> Jenkins</span>
+                                <span class="skill-tag"><i class="fab fa-git-alt fa-xl"></i> Git</span>
+                                <span class="skill-tag"><i class="fab fa-github fa-xl"></i> GitHub</span>
+                                <span class="skill-tag"><i class="fab fa-gitlab fa-xl"></i> GitLab</span>
+                                <span class="skill-tag"><i class="fab fa-jenkins fa-xl"></i> Jenkins</span>
                                 <span class="skill-tag"><img src="images/gha.png" alt="GitHub Actions" class="skill-icon"> GitHub Actions</span>
                                 <span class="skill-tag"><img src="images/circleci.png" alt="CircleCI" class="skill-icon"> Circle CI</span>
                                 <span class="skill-tag"><img src="images/argocd.png" alt="ArgoCD" class="skill-icon"> ArgoCD</span>
@@ -2050,20 +2340,20 @@
                         <div class="skill-group">
                             <h5>operating Systems</h5>
                             <div class="skill-list">    
-                                <span class="skill-tag"><i class="fa-brands fa-linux fa-xl"></i> Linux <i class="fa-brands fa-ubuntu fa-xl"></i></span>
-                                <span class="skill-tag"><i class="fa-brands fa-apple fa-xl"></i> MacOS</span>
-                                <span class="skill-tag"><i class="fa-brands fa-windows fa-xl"></i> Windows</span>
+                                <span class="skill-tag"><i class="fab fa-linux fa-xl"></i> Linux <i class="fab fa-ubuntu fa-xl"></i></span>
+                                <span class="skill-tag"><i class="fab fa-apple fa-xl"></i> MacOS</span>
+                                <span class="skill-tag"><i class="fab fa-windows fa-xl"></i> Windows</span>
                             </div>
                         </div>
                         <div class="skill-group">
                             <h5>Languages</h5>
                             <div class="skill-list">
                                 <span class="skill-tag"><img src="images/bash.png" alt="Bash" class="skill-icon"> Bash</span>
-                                <span class="skill-tag"><i class="fa-brands fa-python fa-xl"></i> Python</span>
-                                <span class="skill-tag"><i class="fa-brands fa-golang fa-2xl"></i></span>
+                                <span class="skill-tag"><i class="fab fa-python fa-xl"></i> Python</span>
+                                <span class="skill-tag"><img src="images/go.png" alt="Go" class="skill-icon"></span>
                                 <span class="skill-tag">Groovy</span>
-                                <span class="skill-tag"><i class="fa-brands fa-c fa-2xl"></i></span>
-                                <span class="skill-tag"><i class="fa-brands fa-java fa-2xl"></i> Java</span>
+                                <span class="skill-tag"><img src="images/c.png" alt="C" class="skill-icon"></span>
+                                <span class="skill-tag"><i class="fab fa-java fa-2xl"></i> Java</span>
                             </div>
                         </div>
                     </div>
@@ -2281,6 +2571,18 @@
                 el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
                 observer.observe(el);
             });
+        });
+
+        // Keep labels visible if a local logo or remote project badge cannot load.
+        document.querySelectorAll('img').forEach((image) => {
+            image.addEventListener('error', () => {
+                const fallback = document.createElement('span');
+                fallback.className = 'image-fallback';
+                fallback.setAttribute('role', 'img');
+                fallback.setAttribute('aria-label', image.alt || 'Image unavailable');
+                fallback.textContent = image.alt.replace(/\s+Badge$/, '') || 'Image unavailable';
+                image.replaceWith(fallback);
+            }, { once: true });
         });
 
         // Add CSS animation keyframes
