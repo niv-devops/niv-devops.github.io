@@ -1344,14 +1344,338 @@
         .skill-icon {
             width: 34px;
             height: 34px;
-            padding: 4px;
-            border-radius: 8px;
-            background: rgba(255, 255, 255, 0.94);
+            padding: 0;
+            border-radius: 0;
+            background: transparent;
             object-fit: contain;
+            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.28));
         }
 
-        .project-tech img {
+        .project-tech-icon {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+            background: transparent;
+            filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.35));
+        }
+
+        .project-tech-label {
+            display: inline-flex;
+            align-items: center;
             min-height: 22px;
+            padding: 0.15rem 0.45rem;
+            border: 1px solid rgba(53, 216, 255, 0.16);
+            border-radius: 999px;
+            background: rgba(53, 216, 255, 0.045);
+            color: #bcd7eb;
+            font: 600 0.66rem 'JetBrains Mono', monospace;
+            line-height: 1.2;
+        }
+
+        .devops-interlude {
+            position: relative;
+            z-index: 1;
+            width: min(1120px, calc(100% - 40px));
+            margin: -46px auto 20px;
+            padding: 1.3rem 1.5rem 1.45rem;
+            overflow: hidden;
+            border: 1px solid rgba(174, 201, 255, 0.16);
+            border-radius: 20px;
+            background:
+                linear-gradient(130deg, rgba(17, 26, 55, 0.82), rgba(10, 15, 34, 0.72)),
+                var(--glass-bg);
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.26),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(24px) saturate(140%);
+            -webkit-backdrop-filter: blur(24px) saturate(140%);
+        }
+
+        .devops-interlude::before {
+            content: '';
+            position: absolute;
+            top: -150px;
+            right: -70px;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(124, 102, 255, 0.14), transparent 70%);
+            pointer-events: none;
+        }
+
+        .interlude-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            position: relative;
+        }
+
+        .interlude-heading h3 {
+            margin: 0;
+            color: #eff5ff;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .interlude-kicker,
+        .interlude-status {
+            color: #9eacc9;
+            font: 600 0.66rem 'JetBrains Mono', monospace;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .interlude-kicker {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.35rem;
+            color: var(--primary-color);
+        }
+
+        .interlude-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+        }
+
+        .pipeline-flow {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            position: relative;
+            margin-top: 1.4rem;
+        }
+
+        .pipeline-flow::before {
+            content: '';
+            position: absolute;
+            top: 16px;
+            left: 10%;
+            right: 10%;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(53, 216, 255, 0.16), rgba(53, 216, 255, 0.62), rgba(155, 135, 255, 0.2));
+        }
+
+        .pipeline-flow::after {
+            content: '';
+            position: absolute;
+            top: 12px;
+            left: 10%;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #b3f6ff;
+            box-shadow: 0 0 14px 3px rgba(53, 216, 255, 0.75);
+            animation: pipeline-travel 6s linear infinite;
+        }
+
+        .pipeline-stage {
+            display: grid;
+            justify-items: center;
+            gap: 0.5rem;
+            position: relative;
+            z-index: 1;
+            color: #afbdd8;
+            font: 600 0.68rem 'JetBrains Mono', monospace;
+            letter-spacing: 0.06em;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .pipeline-stage i {
+            display: grid;
+            place-items: center;
+            width: 34px;
+            height: 34px;
+            border: 1px solid rgba(119, 190, 255, 0.28);
+            border-radius: 50%;
+            background: #111a36;
+            color: var(--primary-color);
+            box-shadow: 0 0 18px rgba(53, 216, 255, 0.08);
+            font-size: 0.8rem;
+        }
+
+        .telemetry-layout {
+            display: grid;
+            grid-template-columns: minmax(180px, 0.8fr) minmax(0, 1.8fr);
+            align-items: center;
+            gap: 2rem;
+            position: relative;
+        }
+
+        .telemetry-copy p {
+            margin-top: 0.5rem;
+            color: #9eacc9;
+            font-size: 0.86rem;
+        }
+
+        .telemetry-readout {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .telemetry-readout span {
+            padding: 0.25rem 0.55rem;
+            border: 1px solid rgba(174, 201, 255, 0.14);
+            border-radius: 999px;
+            color: #b6c5e0;
+            font: 600 0.62rem 'JetBrains Mono', monospace;
+        }
+
+        .telemetry-chart {
+            width: 100%;
+            height: 110px;
+            padding: 0.5rem;
+            border: 1px solid rgba(174, 201, 255, 0.12);
+            border-radius: 12px;
+            background:
+                repeating-linear-gradient(to bottom, transparent 0 26px, rgba(174, 201, 255, 0.075) 27px 28px),
+                rgba(5, 10, 25, 0.35);
+        }
+
+        .telemetry-chart path {
+            fill: none;
+            stroke: url(#telemetry-gradient);
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 620;
+            stroke-dashoffset: 620;
+            animation: telemetry-draw 5s ease-in-out infinite alternate;
+        }
+
+        .telemetry-chart circle {
+            fill: #66f0d1;
+            filter: drop-shadow(0 0 5px rgba(102, 240, 209, 0.8));
+            animation: telemetry-pulse 1.8s ease-in-out infinite;
+        }
+
+        .sre-loop {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.75rem;
+            position: relative;
+            margin-top: 1.2rem;
+        }
+
+        .sre-stage {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            min-width: 0;
+            padding: 0.8rem;
+            border: 1px solid rgba(174, 201, 255, 0.12);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.025);
+            color: #d4dff4;
+            font-size: 0.8rem;
+            animation: sre-glow 5s ease-in-out infinite;
+        }
+
+        .sre-stage:nth-child(2) {
+            animation-delay: 0.6s;
+        }
+
+        .sre-stage:nth-child(3) {
+            animation-delay: 1.2s;
+        }
+
+        .sre-stage:nth-child(4) {
+            animation-delay: 1.8s;
+        }
+
+        .sre-stage i {
+            color: var(--secondary-color);
+            font-size: 0.95rem;
+        }
+
+        .sre-stage span {
+            color: #8f9dbc;
+            display: block;
+            font: 600 0.59rem 'JetBrains Mono', monospace;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        @keyframes pipeline-travel {
+            0% { left: 10%; opacity: 0; }
+            8% { opacity: 1; }
+            92% { opacity: 1; }
+            100% { left: 90%; opacity: 0; }
+        }
+
+        @keyframes telemetry-draw {
+            to { stroke-dashoffset: 0; }
+        }
+
+        @keyframes telemetry-pulse {
+            50% { r: 5; opacity: 0.68; }
+        }
+
+        @keyframes sre-glow {
+            50% {
+                border-color: rgba(155, 135, 255, 0.34);
+                background: rgba(155, 135, 255, 0.06);
+                box-shadow: 0 0 22px rgba(155, 135, 255, 0.08);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .devops-interlude {
+                width: calc(100% - 32px);
+                margin: -42px auto 20px;
+                padding: 1rem;
+                border-radius: 16px;
+            }
+
+            .devops-interlude::before {
+                top: -100px;
+                right: 0;
+                width: 200px;
+                height: 200px;
+            }
+
+            .telemetry-layout {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .sre-loop {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.5rem;
+            }
+
+            .sre-stage {
+                gap: 0.5rem;
+                padding: 0.65rem;
+                font-size: 0.72rem;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .nav-logo {
+                flex-shrink: 0;
+            }
+
+            .nav-logo .logo-text {
+                font-size: 1.15rem;
+                white-space: nowrap;
+            }
+
+            .interlude-heading {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .pipeline-stage {
+                font-size: 0.54rem;
+                letter-spacing: 0;
+            }
         }
 
         .image-fallback {
@@ -1825,6 +2149,23 @@
         </div>
     </section>
 
+    <div class="devops-interlude" role="group" aria-label="Automated software delivery pipeline">
+        <div class="interlude-heading">
+            <div>
+                <p class="interlude-kicker"><i class="fas fa-code-branch"></i> Release engineering</p>
+                <h3>From commit to production, with confidence</h3>
+            </div>
+            <span class="interlude-status"><span class="status-dot"></span> Pipeline active</span>
+        </div>
+        <div class="pipeline-flow" aria-hidden="true">
+            <div class="pipeline-stage"><i class="fas fa-lightbulb"></i> Plan</div>
+            <div class="pipeline-stage"><i class="fas fa-code"></i> Commit</div>
+            <div class="pipeline-stage"><i class="fas fa-vial"></i> Test</div>
+            <div class="pipeline-stage"><i class="fas fa-cubes"></i> Build</div>
+            <div class="pipeline-stage"><i class="fas fa-rocket"></i> Deploy</div>
+        </div>
+    </div>
+
     <!-- Skills Section -->
     <section id="skills" class="skills">
         <div class="container">
@@ -1847,9 +2188,9 @@
                         <span class="skill-item"><img src="images/helm.png" alt="Helm" class="skill-icon"></span>
                         <span class="skill-item"><img src="images/istio.png" alt="Istio" class="skill-icon"></span>
                         <span class="skill-item"><img src="images/podman.png" alt="Podman" class="skill-icon"></span>
-                        <span class="skill-item"><img src="images/sonarqube.png" alt="Kafka" class="skill-icon"></span>
+                        <span class="skill-item"><img src="images/sonarqube.png" alt="SonarQube" class="skill-icon"></span>
                         <span class="skill-item"><img src="images/snyk.svg" alt="Snyk" class="skill-icon"></span>
-                        <span class="skill-item"><img src="images/chaosmonkey.png" alt="chaosMoneky" class="skill-icon"></span>
+                        <span class="skill-item"><img src="images/chaosmonkey.png" alt="Chaos Monkey" class="skill-icon"></span>
                     </div>
                 </div>
                 <div class="skill-category">
@@ -1910,6 +2251,30 @@
         </div>
     </section>
 
+    <div class="devops-interlude telemetry-layout" role="group" aria-label="Observability signals across a service">
+        <div class="telemetry-copy">
+            <p class="interlude-kicker"><i class="fas fa-chart-line"></i> Observability</p>
+            <div class="interlude-heading">
+                <h3>See the whole system</h3>
+                <span class="interlude-status"><span class="status-dot"></span> Signals flowing</span>
+            </div>
+            <p>Connect the dots between service health, deployments, and user impact.</p>
+            <div class="telemetry-readout" aria-label="Metrics, logs, and traces">
+                <span>Metrics</span><span>Logs</span><span>Traces</span>
+            </div>
+        </div>
+        <svg class="telemetry-chart" viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+                <linearGradient id="telemetry-gradient" x1="0" x2="1">
+                    <stop offset="0%" stop-color="#35d8ff"/>
+                    <stop offset="100%" stop-color="#9b87ff"/>
+                </linearGradient>
+            </defs>
+            <path d="M4 74 L58 68 L102 72 L148 42 L193 54 L236 48 L280 60 L326 25 L370 38 L412 31 L458 48 L502 20 L546 29 L596 12"/>
+            <circle cx="502" cy="20" r="3"/>
+        </svg>
+    </div>
+
     <!-- Projects Section -->
     <section id="projects" class="projects">
         <div class="container">
@@ -1933,40 +2298,40 @@
                         <h3>InfinityLabs - HDO3</h3>
                         <p>Fully on-prem architecture with variety of tools and following best practices.</p>
                         <div class="project-tech">
-                            <img src="https://img.shields.io/badge/GNU%20Bash-4EAA25?logo=gnubash&logoColor=fff&style=plastic" alt="GNU Bash Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=fff&style=plastic" alt="Python Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Go-00ADD8?logo=go&logoColor=fff&style=plastic" alt="Go Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Apache%20Groovy-4298B8?logo=apachegroovy&logoColor=fff&style=plastic" alt="Apache Groovy Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/C-A8B9CC?logo=c&logoColor=fff&style=plastic" alt="C Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=fff&style=plastic" alt="HTML5 Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/CSS-639?logo=css&logoColor=fff&style=plastic" alt="CSS Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=000&style=plastic" alt="JavaScript Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Git-F05032?logo=git&logoColor=fff&style=plastic" alt="Git Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/GitLab-FC6D26?logo=gitlab&logoColor=fff&style=plastic" alt="GitLab Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=fff&style=plastic" alt="GitHub Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?logo=githubactions&logoColor=fff&style=plastic" alt="GitHub Actions Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Jenkins-D24939?logo=jenkins&logoColor=fff&style=plastic" alt="Jenkins Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/CircleCI-343434?logo=circleci&logoColor=fff&style=plastic" alt="CircleCI Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Argo-EF7B4D?logo=argo&logoColor=fff&style=plastic" alt="Argo Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/JFrog-40BE46?logo=jfrog&logoColor=fff&style=plastic" alt="JFrog Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Artifact%20Hub-417598?logo=artifacthub&logoColor=fff&style=plastic" alt="Artifact Hub Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=fff&style=plastic" alt="Docker Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Kubernetes-326CE5?logo=kubernetes&logoColor=fff&style=plastic" alt="Kubernetes Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Helm-0F1689?logo=helm&logoColor=fff&style=plastic" alt="Helm Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Istio-466BB0?logo=istio&logoColor=fff&style=plastic" alt="Istio Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Ansible-E00?logo=ansible&logoColor=fff&style=plastic" alt="Ansible Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Terraform-844FBA?logo=terraform&logoColor=fff&style=plastic" alt="Terraform Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Prometheus-E6522C?logo=prometheus&logoColor=fff&style=plastic" alt="Prometheus Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Grafana-F46800?logo=grafana&logoColor=fff&style=plastic" alt="Grafana Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Elasticsearch-005571?logo=elasticsearch&logoColor=fff&style=plastic" alt="Elasticsearch Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Logstash-005571?logo=logstash&logoColor=fff&style=plastic" alt="Logstash Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Kibana-005571?logo=kibana&logoColor=fff&style=plastic" alt="Kibana Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Vault-FFEC6E?logo=vault&logoColor=000&style=plastic" alt="Vault Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/NGINX-009639?logo=nginx&logoColor=fff&style=plastic" alt="NGINX Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/SonarQube%20Server-126ED3?logo=sonarqubeserver&logoColor=fff&style=plastic" alt="SonarQube Server Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=fff&style=plastic" alt="MongoDB Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Slack-4A154B?logo=slack&logoColor=fff&style=plastic" alt="Slack Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Wireshark-1679A7?logo=wireshark&logoColor=fff&style=plastic" alt="Wireshark Badge" height="22" width="auto">
+                            <img class="project-tech-icon" src="images/bash.png" alt="GNU Bash logo" title="GNU Bash" loading="lazy">
+                            <img class="project-tech-icon" src="images/python.png" alt="Python logo" title="Python" loading="lazy">
+                            <img class="project-tech-icon" src="images/go.png" alt="Go logo" title="Go" loading="lazy">
+                            <img class="project-tech-icon" src="images/groovy.png" alt="Apache Groovy logo" title="Apache Groovy" loading="lazy">
+                            <img class="project-tech-icon" src="images/c.png" alt="C logo" title="C" loading="lazy">
+                            <img class="project-tech-icon" src="images/html.png" alt="HTML5 logo" title="HTML5" loading="lazy">
+                            <img class="project-tech-icon" src="images/css.png" alt="CSS logo" title="CSS" loading="lazy">
+                            <img class="project-tech-icon" src="images/java-script.png" alt="JavaScript logo" title="JavaScript" loading="lazy">
+                            <img class="project-tech-icon" src="images/git.png" alt="Git logo" title="Git" loading="lazy">
+                            <img class="project-tech-icon" src="images/gitlab.png" alt="GitLab logo" title="GitLab" loading="lazy">
+                            <img class="project-tech-icon" src="images/github.png" alt="GitHub logo" title="GitHub" loading="lazy">
+                            <img class="project-tech-icon" src="images/gha.png" alt="GitHub Actions logo" title="GitHub Actions" loading="lazy">
+                            <img class="project-tech-icon" src="images/jenkins.png" alt="Jenkins logo" title="Jenkins" loading="lazy">
+                            <img class="project-tech-icon" src="images/circleci.png" alt="CircleCI logo" title="CircleCI" loading="lazy">
+                            <img class="project-tech-icon" src="images/argocd.png" alt="Argo logo" title="Argo" loading="lazy">
+                            <img class="project-tech-icon" src="images/jfrog.png" alt="JFrog logo" title="JFrog" loading="lazy">
+                            <img class="project-tech-icon" src="images/artifacthub.png" alt="Artifact Hub logo" title="Artifact Hub" loading="lazy">
+                            <img class="project-tech-icon" src="images/docker.png" alt="Docker logo" title="Docker" loading="lazy">
+                            <img class="project-tech-icon" src="images/kubernetes.png" alt="Kubernetes logo" title="Kubernetes" loading="lazy">
+                            <img class="project-tech-icon" src="images/helm.png" alt="Helm logo" title="Helm" loading="lazy">
+                            <img class="project-tech-icon" src="images/istio.png" alt="Istio logo" title="Istio" loading="lazy">
+                            <img class="project-tech-icon" src="images/ansible.png" alt="Ansible logo" title="Ansible" loading="lazy">
+                            <img class="project-tech-icon" src="images/terraform.png" alt="Terraform logo" title="Terraform" loading="lazy">
+                            <img class="project-tech-icon" src="images/prometheus.png" alt="Prometheus logo" title="Prometheus" loading="lazy">
+                            <img class="project-tech-icon" src="images/grafana.png" alt="Grafana logo" title="Grafana" loading="lazy">
+                            <img class="project-tech-icon" src="images/elkstack.png" alt="Elasticsearch logo" title="Elasticsearch" loading="lazy">
+                            <img class="project-tech-icon" src="images/elkstack.png" alt="Logstash logo" title="Logstash" loading="lazy">
+                            <img class="project-tech-icon" src="images/elkstack.png" alt="Kibana logo" title="Kibana" loading="lazy">
+                            <img class="project-tech-icon" src="images/vault.png" alt="Vault logo" title="Vault" loading="lazy">
+                            <img class="project-tech-icon" src="images/nginx.png" alt="NGINX logo" title="NGINX" loading="lazy">
+                            <img class="project-tech-icon" src="images/sonarqube.png" alt="SonarQube Server logo" title="SonarQube Server" loading="lazy">
+                            <img class="project-tech-icon" src="images/mongodb.png" alt="MongoDB logo" title="MongoDB" loading="lazy">
+                            <img class="project-tech-icon" src="images/slack.png" alt="Slack logo" title="Slack" loading="lazy">
+                            <img class="project-tech-icon" src="images/wireshark.png" alt="Wireshark logo" title="Wireshark" loading="lazy">
                         </div>
                     </div>
                 </div>
@@ -1989,30 +2354,30 @@
                         <h3>ThunderCast - Weather WebApp</h3>
                         <p>Full CI/CD and DevOps pipeline for a Python weather web application.</p>
                         <div class="project-tech">
-                            <img src="https://img.shields.io/badge/GNU%20Bash-4EAA25?logo=gnubash&logoColor=fff&style=plastic" alt="GNU Bash Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=fff&style=plastic" alt="Python Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=fff&style=plastic" alt="HTML5 Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/CSS-639?logo=css&logoColor=fff&style=plastic" alt="CSS Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=000&style=plastic" alt="JavaScript Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/GitLab-FC6D26?logo=gitlab&logoColor=fff&style=plastic" alt="GitLab Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=fff&style=plastic" alt="GitHub Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?logo=githubactions&logoColor=fff&style=plastic" alt="GitHub Actions Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Jenkins-D24939?logo=jenkins&logoColor=fff&style=plastic" alt="Jenkins Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/JFrog-40BE46?logo=jfrog&logoColor=fff&style=plastic" alt="JFrog Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Artifact%20Hub-417598?logo=artifacthub&logoColor=fff&style=plastic" alt="Artifact Hub Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=fff&style=plastic" alt="Docker Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Kubernetes-326CE5?logo=kubernetes&logoColor=fff&style=plastic" alt="Kubernetes Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Helm-0F1689?logo=helm&logoColor=fff&style=plastic" alt="Helm Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Ansible-E00?logo=ansible&logoColor=fff&style=plastic" alt="Ansible Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Terraform-844FBA?logo=terraform&logoColor=fff&style=plastic" alt="Terraform Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Prometheus-E6522C?logo=prometheus&logoColor=fff&style=plastic" alt="Prometheus Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Grafana-F46800?logo=grafana&logoColor=fff&style=plastic" alt="Grafana Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Elasticsearch-005571?logo=elasticsearch&logoColor=fff&style=plastic" alt="Elasticsearch Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Logstash-005571?logo=logstash&logoColor=fff&style=plastic" alt="Logstash Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Kibana-005571?logo=kibana&logoColor=fff&style=plastic" alt="Kibana Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/NGINX-009639?logo=nginx&logoColor=fff&style=plastic" alt="NGINX Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/SonarQube%20Server-126ED3?logo=sonarqubeserver&logoColor=fff&style=plastic" alt="SonarQube Server Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Slack-4A154B?logo=slack&logoColor=fff&style=plastic" alt="Slack Badge" height="22" width="auto">
+                            <img class="project-tech-icon" src="images/bash.png" alt="GNU Bash logo" title="GNU Bash" loading="lazy">
+                            <img class="project-tech-icon" src="images/python.png" alt="Python logo" title="Python" loading="lazy">
+                            <img class="project-tech-icon" src="images/html.png" alt="HTML5 logo" title="HTML5" loading="lazy">
+                            <img class="project-tech-icon" src="images/css.png" alt="CSS logo" title="CSS" loading="lazy">
+                            <img class="project-tech-icon" src="images/java-script.png" alt="JavaScript logo" title="JavaScript" loading="lazy">
+                            <img class="project-tech-icon" src="images/gitlab.png" alt="GitLab logo" title="GitLab" loading="lazy">
+                            <img class="project-tech-icon" src="images/github.png" alt="GitHub logo" title="GitHub" loading="lazy">
+                            <img class="project-tech-icon" src="images/gha.png" alt="GitHub Actions logo" title="GitHub Actions" loading="lazy">
+                            <img class="project-tech-icon" src="images/jenkins.png" alt="Jenkins logo" title="Jenkins" loading="lazy">
+                            <img class="project-tech-icon" src="images/jfrog.png" alt="JFrog logo" title="JFrog" loading="lazy">
+                            <img class="project-tech-icon" src="images/artifacthub.png" alt="Artifact Hub logo" title="Artifact Hub" loading="lazy">
+                            <img class="project-tech-icon" src="images/docker.png" alt="Docker logo" title="Docker" loading="lazy">
+                            <img class="project-tech-icon" src="images/kubernetes.png" alt="Kubernetes logo" title="Kubernetes" loading="lazy">
+                            <img class="project-tech-icon" src="images/helm.png" alt="Helm logo" title="Helm" loading="lazy">
+                            <img class="project-tech-icon" src="images/ansible.png" alt="Ansible logo" title="Ansible" loading="lazy">
+                            <img class="project-tech-icon" src="images/terraform.png" alt="Terraform logo" title="Terraform" loading="lazy">
+                            <img class="project-tech-icon" src="images/prometheus.png" alt="Prometheus logo" title="Prometheus" loading="lazy">
+                            <img class="project-tech-icon" src="images/grafana.png" alt="Grafana logo" title="Grafana" loading="lazy">
+                            <img class="project-tech-icon" src="images/elkstack.png" alt="Elasticsearch logo" title="Elasticsearch" loading="lazy">
+                            <img class="project-tech-icon" src="images/elkstack.png" alt="Logstash logo" title="Logstash" loading="lazy">
+                            <img class="project-tech-icon" src="images/elkstack.png" alt="Kibana logo" title="Kibana" loading="lazy">
+                            <img class="project-tech-icon" src="images/nginx.png" alt="NGINX logo" title="NGINX" loading="lazy">
+                            <img class="project-tech-icon" src="images/sonarqube.png" alt="SonarQube Server logo" title="SonarQube Server" loading="lazy">
+                            <img class="project-tech-icon" src="images/slack.png" alt="Slack logo" title="Slack" loading="lazy">
                         </div>
                     </div>
                 </div>
@@ -2044,19 +2409,19 @@
                         <h3>HepheaStack - K8's & TF Platform Engineering</h3>
                         <p>Platform engineering project - Dashboards to view and manage Kubernetes & Terraform resources.</p>
                         <div class="project-tech">
-                            <img src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=fff&style=plastic" alt="Python Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=fff&style=plastic" alt="HTML5 Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/CSS-639?logo=css&logoColor=fff&style=plastic" alt="CSS Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=000&style=plastic" alt="JavaScript Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=fff&style=plastic" alt="TypeScript Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Argo-EF7B4D?logo=argo&logoColor=fff&style=plastic" alt="Argo Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=fff&style=plastic" alt="Docker Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Kubernetes-326CE5?logo=kubernetes&logoColor=fff&style=plastic" alt="Kubernetes Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Helm-0F1689?logo=helm&logoColor=fff&style=plastic" alt="Helm Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Istio-466BB0?logo=istio&logoColor=fff&style=plastic" alt="Istio Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Terraform-844FBA?logo=terraform&logoColor=fff&style=plastic" alt="Terraform Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Grafana-F46800?logo=grafana&logoColor=fff&style=plastic" alt="Grafana Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Vault-FFEC6E?logo=vault&logoColor=000&style=plastic" alt="Vault Badge" height="22" width="auto">
+                            <img class="project-tech-icon" src="images/python.png" alt="Python logo" title="Python" loading="lazy">
+                            <img class="project-tech-icon" src="images/html.png" alt="HTML5 logo" title="HTML5" loading="lazy">
+                            <img class="project-tech-icon" src="images/css.png" alt="CSS logo" title="CSS" loading="lazy">
+                            <img class="project-tech-icon" src="images/java-script.png" alt="JavaScript logo" title="JavaScript" loading="lazy">
+                            <span class="project-tech-label" title="TypeScript">TypeScript</span>
+                            <img class="project-tech-icon" src="images/argocd.png" alt="Argo logo" title="Argo" loading="lazy">
+                            <img class="project-tech-icon" src="images/docker.png" alt="Docker logo" title="Docker" loading="lazy">
+                            <img class="project-tech-icon" src="images/kubernetes.png" alt="Kubernetes logo" title="Kubernetes" loading="lazy">
+                            <img class="project-tech-icon" src="images/helm.png" alt="Helm logo" title="Helm" loading="lazy">
+                            <img class="project-tech-icon" src="images/istio.png" alt="Istio logo" title="Istio" loading="lazy">
+                            <img class="project-tech-icon" src="images/terraform.png" alt="Terraform logo" title="Terraform" loading="lazy">
+                            <img class="project-tech-icon" src="images/grafana.png" alt="Grafana logo" title="Grafana" loading="lazy">
+                            <img class="project-tech-icon" src="images/vault.png" alt="Vault logo" title="Vault" loading="lazy">
                         </div>
                     </div>
                 </div>
@@ -2079,18 +2444,18 @@
                         <h3>PlutusCloud - FinOps platform</h3>
                         <p>Financial Operations - Cloud Cost Dashboard & Kubernetes Resources Analysis.</p>
                         <div class="project-tech">
-                            <img src="https://img.shields.io/badge/Google%20Cloud-4285F4?logo=googlecloud&logoColor=fff&style=for-the-badge" alt="Google Cloud Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=fff&style=plastic" alt="Python Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=fff&style=plastic" alt="TypeScript Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=fff&style=plastic" alt="Docker Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Kubernetes-326CE5?logo=kubernetes&logoColor=fff&style=plastic" alt="Kubernetes Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Helm-0F1689?logo=helm&logoColor=fff&style=plastic" alt="Helm Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Istio-466BB0?logo=istio&logoColor=fff&style=plastic" alt="Istio Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Argo-EF7B4D?logo=argo&logoColor=fff&style=plastic" alt="Argo Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Terraform-844FBA?logo=terraform&logoColor=fff&style=plastic" alt="Terraform Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Grafana-F46800?logo=grafana&logoColor=fff&style=plastic" alt="Grafana Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Vault-FFEC6E?logo=vault&logoColor=000&style=plastic" alt="Vault Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Slack-4A154B?logo=slack&logoColor=fff&style=plastic" alt="Slack Badge" height="22" width="auto">
+                            <img class="project-tech-icon" src="images/gcp.png" alt="Google Cloud logo" title="Google Cloud" loading="lazy">
+                            <img class="project-tech-icon" src="images/python.png" alt="Python logo" title="Python" loading="lazy">
+                            <span class="project-tech-label" title="TypeScript">TypeScript</span>
+                            <img class="project-tech-icon" src="images/docker.png" alt="Docker logo" title="Docker" loading="lazy">
+                            <img class="project-tech-icon" src="images/kubernetes.png" alt="Kubernetes logo" title="Kubernetes" loading="lazy">
+                            <img class="project-tech-icon" src="images/helm.png" alt="Helm logo" title="Helm" loading="lazy">
+                            <img class="project-tech-icon" src="images/istio.png" alt="Istio logo" title="Istio" loading="lazy">
+                            <img class="project-tech-icon" src="images/argocd.png" alt="Argo logo" title="Argo" loading="lazy">
+                            <img class="project-tech-icon" src="images/terraform.png" alt="Terraform logo" title="Terraform" loading="lazy">
+                            <img class="project-tech-icon" src="images/grafana.png" alt="Grafana logo" title="Grafana" loading="lazy">
+                            <img class="project-tech-icon" src="images/vault.png" alt="Vault logo" title="Vault" loading="lazy">
+                            <img class="project-tech-icon" src="images/slack.png" alt="Slack logo" title="Slack" loading="lazy">
                         </div>
                     </div>
                 </div>
@@ -2110,17 +2475,17 @@
                         <h3>DevOps Exercises</h3>
                         <p>Learning best practices via DevOps roadmap and home assignments.</p>
                         <div class="project-tech">
-                            <img src="https://img.shields.io/badge/.ENV-ECD53F?logo=dotenv&logoColor=000&style=plastic" alt=".ENV Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Google%20Cloud-4285F4?logo=googlecloud&logoColor=fff&style=for-the-badge" alt="Google Cloud Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/GNU%20Bash-4EAA25?logo=gnubash&logoColor=fff&style=plastic" alt="GNU Bash Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Git-F05032?logo=git&logoColor=fff&style=plastic" alt="Git Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=fff&style=plastic" alt="GitHub Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?logo=githubactions&logoColor=fff&style=plastic" alt="GitHub Actions Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=fff&style=plastic" alt="Docker Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Kubernetes-326CE5?logo=kubernetes&logoColor=fff&style=plastic" alt="Kubernetes Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Ansible-E00?logo=ansible&logoColor=fff&style=plastic" alt="Ansible Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Terraform-844FBA?logo=terraform&logoColor=fff&style=plastic" alt="Terraform Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/NGINX-009639?logo=nginx&logoColor=fff&style=plastic" alt="NGINX Badge" height="22" width="auto">
+                            <span class="project-tech-label" title=".ENV">.ENV</span>
+                            <img class="project-tech-icon" src="images/gcp.png" alt="Google Cloud logo" title="Google Cloud" loading="lazy">
+                            <img class="project-tech-icon" src="images/bash.png" alt="GNU Bash logo" title="GNU Bash" loading="lazy">
+                            <img class="project-tech-icon" src="images/git.png" alt="Git logo" title="Git" loading="lazy">
+                            <img class="project-tech-icon" src="images/github.png" alt="GitHub logo" title="GitHub" loading="lazy">
+                            <img class="project-tech-icon" src="images/gha.png" alt="GitHub Actions logo" title="GitHub Actions" loading="lazy">
+                            <img class="project-tech-icon" src="images/docker.png" alt="Docker logo" title="Docker" loading="lazy">
+                            <img class="project-tech-icon" src="images/kubernetes.png" alt="Kubernetes logo" title="Kubernetes" loading="lazy">
+                            <img class="project-tech-icon" src="images/ansible.png" alt="Ansible logo" title="Ansible" loading="lazy">
+                            <img class="project-tech-icon" src="images/terraform.png" alt="Terraform logo" title="Terraform" loading="lazy">
+                            <img class="project-tech-icon" src="images/nginx.png" alt="NGINX logo" title="NGINX" loading="lazy">
                         </div>
                     </div>
                 </div>
@@ -2140,16 +2505,16 @@
                         <h3>CircleCI - ArgoCD</h3>
                         <p>Full CI/CD pipeline for Terraform infrastructure testing and application deployment.</p>
                         <div class="project-tech">
-                            <img src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=fff&style=plastic" alt="Python Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Git-F05032?logo=git&logoColor=fff&style=plastic" alt="Git Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/CircleCI-343434?logo=circleci&logoColor=fff&style=plastic" alt="CircleCI Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Argo-EF7B4D?logo=argo&logoColor=fff&style=plastic" alt="Argo Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=fff&style=plastic" alt="Docker Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Kubernetes-326CE5?logo=kubernetes&logoColor=fff&style=plastic" alt="Kubernetes Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Helm-0F1689?logo=helm&logoColor=fff&style=plastic" alt="Helm Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Terraform-844FBA?logo=terraform&logoColor=fff&style=plastic" alt="Terraform Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/OpenTofu-FFDA18?logo=opentofu&logoColor=000&style=plastic" alt="OpenTofu Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Vault-FFEC6E?logo=vault&logoColor=000&style=plastic" alt="Vault Badge" height="22" width="auto">
+                            <img class="project-tech-icon" src="images/python.png" alt="Python logo" title="Python" loading="lazy">
+                            <img class="project-tech-icon" src="images/git.png" alt="Git logo" title="Git" loading="lazy">
+                            <img class="project-tech-icon" src="images/circleci.png" alt="CircleCI logo" title="CircleCI" loading="lazy">
+                            <img class="project-tech-icon" src="images/argocd.png" alt="Argo logo" title="Argo" loading="lazy">
+                            <img class="project-tech-icon" src="images/docker.png" alt="Docker logo" title="Docker" loading="lazy">
+                            <img class="project-tech-icon" src="images/kubernetes.png" alt="Kubernetes logo" title="Kubernetes" loading="lazy">
+                            <img class="project-tech-icon" src="images/helm.png" alt="Helm logo" title="Helm" loading="lazy">
+                            <img class="project-tech-icon" src="images/terraform.png" alt="Terraform logo" title="Terraform" loading="lazy">
+                            <span class="project-tech-label" title="OpenTofu">OpenTofu</span>
+                            <img class="project-tech-icon" src="images/vault.png" alt="Vault logo" title="Vault" loading="lazy">
                         </div>
                     </div>
                 </div>
@@ -2172,14 +2537,14 @@
                         <h3>Shopping WebApp - Database & Streaming</h3>
                         <p>eShop WebApp built with Python that uses MongoDB (data) and Kafka (transactions).</p>
                         <div class="project-tech">
-                            <img src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=fff&style=plastic" alt="Python Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=fff&style=plastic" alt="GitHub Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?logo=githubactions&logoColor=fff&style=plastic" alt="GitHub Actions Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=fff&style=plastic" alt="Docker Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Kubernetes-326CE5?logo=kubernetes&logoColor=fff&style=plastic" alt="Kubernetes Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Helm-0F1689?logo=helm&logoColor=fff&style=plastic" alt="Helm Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=fff&style=plastic" alt="MongoDB Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Apache%20Kafka-231F20?logo=apachekafka&logoColor=fff&style=for-the-badge" alt="Apache Kafka Badge" height="22" width="auto">
+                            <img class="project-tech-icon" src="images/python.png" alt="Python logo" title="Python" loading="lazy">
+                            <img class="project-tech-icon" src="images/github.png" alt="GitHub logo" title="GitHub" loading="lazy">
+                            <img class="project-tech-icon" src="images/gha.png" alt="GitHub Actions logo" title="GitHub Actions" loading="lazy">
+                            <img class="project-tech-icon" src="images/docker.png" alt="Docker logo" title="Docker" loading="lazy">
+                            <img class="project-tech-icon" src="images/kubernetes.png" alt="Kubernetes logo" title="Kubernetes" loading="lazy">
+                            <img class="project-tech-icon" src="images/helm.png" alt="Helm logo" title="Helm" loading="lazy">
+                            <img class="project-tech-icon" src="images/mongodb.png" alt="MongoDB logo" title="MongoDB" loading="lazy">
+                            <img class="project-tech-icon" src="images/kafka.png" alt="Apache Kafka logo" title="Apache Kafka" loading="lazy">
                         </div>
                     </div>
                 </div>
@@ -2199,12 +2564,12 @@
                         <h3>Azure DevOps - .NET App</h3>
                         <p>Using Azure DevOps for a .NET app's CI/CD pipeline.</p>
                         <div class="project-tech">
-                            <img src="https://img.shields.io/badge/.NET-512BD4?logo=dotnet&logoColor=fff&style=plastic" alt=".NET Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/NuGet-004880?logo=nuget&logoColor=fff&style=plastic" alt="NuGet Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/GNU%20Bash-4EAA25?logo=gnubash&logoColor=fff&style=plastic" alt="GNU Bash Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=fff&style=plastic" alt="GitHub Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/SonarQube%20Server-126ED3?logo=sonarqubeserver&logoColor=fff&style=plastic" alt="SonarQube Server Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Slack-4A154B?logo=slack&logoColor=fff&style=plastic" alt="Slack Badge" height="22" width="auto">
+                            <span class="project-tech-label" title=".NET">.NET</span>
+                            <span class="project-tech-label" title="NuGet">NuGet</span>
+                            <img class="project-tech-icon" src="images/bash.png" alt="GNU Bash logo" title="GNU Bash" loading="lazy">
+                            <img class="project-tech-icon" src="images/github.png" alt="GitHub logo" title="GitHub" loading="lazy">
+                            <img class="project-tech-icon" src="images/sonarqube.png" alt="SonarQube Server logo" title="SonarQube Server" loading="lazy">
+                            <img class="project-tech-icon" src="images/slack.png" alt="Slack logo" title="Slack" loading="lazy">
                         </div>
                     </div>
                 </div>
@@ -2224,11 +2589,11 @@
                         <h3>Terraform - EKS</h3>
                         <p>Python Rest API application deployment on AWS EKS provisioned with Terraform.</p>
                         <div class="project-tech">
-                            <img src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=fff&style=plastic" alt="Python Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Go-00ADD8?logo=go&logoColor=fff&style=plastic" alt="Go Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=fff&style=plastic" alt="Docker Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Kubernetes-326CE5?logo=kubernetes&logoColor=fff&style=plastic" alt="Kubernetes Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Terraform-844FBA?logo=terraform&logoColor=fff&style=plastic" alt="Terraform Badge" height="22" width="auto">
+                            <img class="project-tech-icon" src="images/python.png" alt="Python logo" title="Python" loading="lazy">
+                            <img class="project-tech-icon" src="images/go.png" alt="Go logo" title="Go" loading="lazy">
+                            <img class="project-tech-icon" src="images/docker.png" alt="Docker logo" title="Docker" loading="lazy">
+                            <img class="project-tech-icon" src="images/kubernetes.png" alt="Kubernetes logo" title="Kubernetes" loading="lazy">
+                            <img class="project-tech-icon" src="images/terraform.png" alt="Terraform logo" title="Terraform" loading="lazy">
                         </div>
                     </div>
                 </div>
@@ -2251,23 +2616,39 @@
                         <h3>Lambda Functions API</h3>
                         <p>A web app for AWS Lambda functions triggering.</p>
                         <div class="project-tech">
-                            <img src="https://img.shields.io/badge/Ubuntu-E95420?logo=ubuntu&logoColor=fff&style=plastic" alt="Ubuntu Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=fff&style=plastic" alt="Python Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/JSON-000?logo=json&logoColor=fff&style=plastic" alt="JSON Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=fff&style=plastic" alt="HTML5 Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Git-F05032?logo=git&logoColor=fff&style=plastic" alt="Git Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/GitLab-FC6D26?logo=gitlab&logoColor=fff&style=plastic" alt="GitLab Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=fff&style=plastic" alt="GitHub Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Jenkins-D24939?logo=jenkins&logoColor=fff&style=plastic" alt="Jenkins Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=fff&style=plastic" alt="Docker Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/Slack-4A154B?logo=slack&logoColor=fff&style=plastic" alt="Slack Badge" height="22" width="auto">
-                            <img src="https://img.shields.io/badge/WhatsApp-25D366?logo=whatsapp&logoColor=fff&style=plastic" alt="WhatsApp Badge" height="22" width="auto">
+                            <img class="project-tech-icon" src="images/ubuntu.png" alt="Ubuntu logo" title="Ubuntu" loading="lazy">
+                            <img class="project-tech-icon" src="images/python.png" alt="Python logo" title="Python" loading="lazy">
+                            <span class="project-tech-label" title="JSON">JSON</span>
+                            <img class="project-tech-icon" src="images/html.png" alt="HTML5 logo" title="HTML5" loading="lazy">
+                            <img class="project-tech-icon" src="images/git.png" alt="Git logo" title="Git" loading="lazy">
+                            <img class="project-tech-icon" src="images/gitlab.png" alt="GitLab logo" title="GitLab" loading="lazy">
+                            <img class="project-tech-icon" src="images/github.png" alt="GitHub logo" title="GitHub" loading="lazy">
+                            <img class="project-tech-icon" src="images/jenkins.png" alt="Jenkins logo" title="Jenkins" loading="lazy">
+                            <img class="project-tech-icon" src="images/docker.png" alt="Docker logo" title="Docker" loading="lazy">
+                            <img class="project-tech-icon" src="images/slack.png" alt="Slack logo" title="Slack" loading="lazy">
+                            <span class="project-tech-label" title="WhatsApp">WhatsApp</span>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
+
+    <div class="devops-interlude" role="group" aria-label="Site reliability engineering improvement loop">
+        <div class="interlude-heading">
+            <div>
+                <p class="interlude-kicker"><i class="fas fa-shield-alt"></i> Site reliability engineering</p>
+                <h3>Reliability is a continuous loop</h3>
+            </div>
+            <span class="interlude-status">Measure · learn · improve</span>
+        </div>
+        <div class="sre-loop">
+            <div class="sre-stage"><i class="fas fa-crosshairs"></i><div><span>Define signals</span>SLIs</div></div>
+            <div class="sre-stage"><i class="fas fa-bullseye"></i><div><span>Set objectives</span>SLOs</div></div>
+            <div class="sre-stage"><i class="fas fa-balance-scale"></i><div><span>Manage risk</span>Error budgets</div></div>
+            <div class="sre-stage"><i class="fas fa-sync-alt"></i><div><span>Learn and improve</span>Incidents</div></div>
+        </div>
+    </div>
 
     <!-- Resume Section -->
     <section id="resume" class="resume">
@@ -2363,7 +2744,7 @@
                         <div class="cert-item">
                             <div class="cert-name">AWS Certified Cloud Practitioner</div>
                             <div class="cert-issuer">Amazon Web Services</div>
-                            <a href="https://www.credly.com/badges/6479e509-b1a1-4fa6-897b-a9df93da6d7f/public_url" target="_blank" rel="noreferrer"> <img src="https://d1.awsstatic.com/training-and-certification/certification-badges/AWS-Certified-Cloud-Practitioner_badge.634f8a21af2e0e956ed8905a72366146ba22b74c.png" alt="CCP" width="100" height="100"/> </a>
+                            <a href="https://www.credly.com/badges/6479e509-b1a1-4fa6-897b-a9df93da6d7f/public_url" target="_blank" rel="noreferrer" aria-label="View AWS Certified Cloud Practitioner badge"><i class="fab fa-aws fa-3x" aria-hidden="true"></i></a>
                         </div>
                     </div>
                 </div>
